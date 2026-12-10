@@ -1,0 +1,32 @@
+:root {
+  color-scheme: light;
+  --color-primary: #0877d1;
+  --color-primary-hover: #0668b9;
+  --color-navy: #073b66;
+  --color-sky: #eaf5ff;
+  --color-bg: #f7f9fc;
+  --color-surface: #ffffff;
+  --color-ink: #17212b;
+  --color-muted: #667085;
+  --color-line: #e5eaf0;
+  --color-teal: #12a7a0;
+  --color-lilac: #7662d8;
+  --color-amber: #c88a1c;
+  --color-whatsapp: #25d366;
+  --shadow-card: 0 16px 40px rgba(19, 52, 82, .08);
+  --shadow-float: 0 28px 80px rgba(7, 59, 102, .17);
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 30px;
+  --space-1: .5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4.5rem;
+  --space-7: 6.5rem;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --content-width: 1180px;
+  --header-height: 76px;
+}
