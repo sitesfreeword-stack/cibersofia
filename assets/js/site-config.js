@@ -4,8 +4,8 @@ window.CIBER_SOFIA_CONFIG = Object.freeze({
   whatsappE164: "573215886925",
   phoneE164: "",
   location: {
-    address: "",
-    hours: "",
+    address: "Chiriguaná, Cesar",
+    hours: "Lunes a viernes: 7:00 a. m.–6:00 p. m.\nSábado: 8:00 a. m.–12:00 p. m.\nDomingo: 9:00 a. m.–12:00 p. m.",
     mapsUrl: ""
   },
   social: {

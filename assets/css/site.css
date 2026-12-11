@@ -303,6 +303,12 @@ p { color: var(--color-muted); }
 .portfolio-cta strong,.portfolio-cta small { display: block; }
 .portfolio-cta strong { color: var(--color-navy); font-size: .96rem; }
 .portfolio-cta small { margin-top: 4px; color: #687987; font-size: .8rem; }
+.contact-location { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; color: var(--color-navy); font-weight: 700; }
+.contact-location .bi { color: var(--color-primary); }
+.contact-hours-label { margin-bottom: 5px; color: var(--color-navy); font-size: .88rem; }
+.contact-hours, .footer-hours { white-space: pre-line; }
+.contact-hours { font-size: .88rem; line-height: 1.8; }
+.footer-hours { display: block; font-size: .75rem; line-height: 1.65; }
 @media (max-width: 980px) { .portfolio-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 760px) { .portfolio-grid { grid-template-columns: 1fr; }.portfolio-card { min-height: 0; }.portfolio-cta { align-items: flex-start; flex-direction: column; } }
 

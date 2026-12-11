@@ -25,8 +25,11 @@
   });
 
   document.querySelectorAll("[data-location]").forEach((element) => {
-    const values = [config.location?.address, config.location?.hours].filter(Boolean);
-    if (values.length) element.textContent = values.join(" · ");
+    if (config.location?.address) element.textContent = config.location.address;
+  });
+
+  document.querySelectorAll("[data-hours]").forEach((element) => {
+    if (config.location?.hours) element.textContent = config.location.hours;
   });
 
   document.querySelectorAll("[data-map]").forEach((link) => {
