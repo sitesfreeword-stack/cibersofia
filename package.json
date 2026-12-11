@@ -1,0 +1,13 @@
+{
+  "name": "ciber-sofia-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio institucional de Ciber Sofia Technology",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "bootstrap": "6.0.0-alpha.2",
+    "bootstrap-icons": "^1.13.2"
+  }
+}

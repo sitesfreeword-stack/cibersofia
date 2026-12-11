@@ -1,62 +1,37 @@
 # Ciber Sofia Technology — sitio web
 
-Sitio estático, ligero y sin dependencias externas. Se puede alojar en GitHub Pages o en cualquier hosting de archivos estáticos.
+Sitio estático adaptable con metadatos SEO por página, Bootstrap 6 Alpha 2 y Bootstrap Icons locales. Incluye referencia a opiniones públicas de Google y una integración opcional de GA4 con consentimiento previo.
+
+## Instalar y compilar
+
+```sh
+npm install
+npm run build
+```
+
+El sitio listo para publicar queda en `dist/`. El proceso no copia `node_modules/`, las piezas promocionales antiguas del catálogo ni los archivos originales de alta resolución.
+
+## Configuración SEO y analítica
+
+Edita `assets/js/site-config.js` antes de compilar:
+
+- `siteUrl`: URL HTTPS pública final. Si queda vacía, la compilación no inventa canonicals ni sitemap. Al configurarla se generan canonicals, URL de Open Graph, `sitemap.xml`, la referencia a ese sitemap en `robots.txt` y `Organization` JSON-LD.
+- `googleSiteVerification`: token de Search Console si verificas el sitio con meta tag. También puedes verificar el dominio mediante DNS.
+- `googleAnalyticsId`: identificador GA4 `G-...`. La etiqueta no se carga hasta que cada visitante acepte la analítica opcional.
+- `googleBusinessProfileUrl`: enlace al perfil de Google que se usa en la referencia a opiniones.
+
+Después de publicar un dominio verificado, envía `https://TU-DOMINIO/sitemap.xml` en Search Console e inspecciona Inicio y Servicios. El envío de un sitemap facilita el descubrimiento, pero no garantiza indexación ni posiciones.
+
+La puntuación y el recuento visibles de Google reflejan la captura recibida el 10 de diciembre de 2026. Se muestra un comentario completo de esa captura y un enlace al perfil. No se añade marcado de estrellas autorreferido.
 
 ## Estructura
 
-```text
-ciber-sofia-web/
-├── index.html
-├── servicios/
-│   └── index.html
-├── nosotros/
-│   └── index.html
-├── contacto/
-│   └── index.html
-├── politica-de-privacidad/
-│   └── index.html
-├── assets/
-│   ├── css/
-│   │   ├── tokens.css
-│   │   └── site.css
-│   ├── icons/
-│   │   └── favicon.svg
-│   ├── images/
-│   └── js/
-│       ├── site-config.js
-│       ├── site-shell.js
-│       └── whatsapp.js
-├── docs/
-│   └── antes-de-publicar.md
-├── .nojekyll
-└── robots.txt
-```
+- `index.html`, `servicios/`, `nosotros/`, `contacto/`, `politica-de-privacidad/`: páginas.
+- `assets/css/`: diseño y estilos propios.
+- `assets/vendor/`: Bootstrap y Bootstrap Icons locales.
+- `assets/images/logo-ciber-sofia.jpg`: logo oficial optimizado.
+- `assets/js/site-config.js`: datos públicos del negocio, verificación y analítica.
 
-## Abrir localmente
+WhatsApp del negocio: `321 588 6925`. Dirección, horarios, teléfono para llamadas y redes aún deben confirmarse. Los certificados los expide la entidad competente; los documentos legales requieren revisión del cliente o su abogado.
 
-Abre `index.html` en un navegador. No requiere instalación ni compilación. Los enlaces entre páginas usan rutas relativas para funcionar tanto localmente como en un subdirectorio de GitHub Pages.
-
-## Configuración antes de publicar
-
-Edita `assets/js/site-config.js` y agrega solo datos verificados:
-
-- `whatsappE164`: número oficial con indicativo de país, solo dígitos (Colombia: 57 seguido del número).
-- `phoneE164`: teléfono público, si aplica.
-- `location.address`, `location.hours`, `location.mapsUrl`: dirección, horario y enlace de mapas.
-- `social`: URLs oficiales de las redes del negocio.
-- `siteUrl`: dominio final para preparar canonical, sitemap y metadatos sociales.
-
-Los botones de WhatsApp permanecen desactivados mientras no haya un número válido. Así no se envía a visitantes a un contacto inventado.
-
-## Escalar el sitio
-
-- Mantén el sistema visual en `assets/css/tokens.css` y `assets/css/site.css`.
-- Reutiliza navegación y pie de página desde `assets/js/site-shell.js`.
-- Los mensajes prellenados se mantienen junto a cada botón `data-whatsapp` para facilitar su edición por servicio.
-- Añade páginas individuales bajo `servicios/<slug>/` cuando tengan contenido y condiciones suficientes.
-- Usa `assets/images/` para fotos reales aprobadas y comprímelas antes de publicarlas.
-- No incorpores formularios, pagos, cuentas ni carga de documentos sin definir almacenamiento, controles de acceso y avisos de privacidad.
-
-## Estado del MVP
-
-Incluye Inicio, catálogo de servicios, Nosotros, Contacto y una página inicial de privacidad. No contiene backend, analytics, formularios ni subida de archivos. Consulta `docs/antes-de-publicar.md` para los datos que faltan confirmar.
+El sitio no incluye formularios, pagos, cuentas ni carga de archivos. Completa la política de privacidad antes de publicar.
