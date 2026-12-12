@@ -22,14 +22,19 @@
 ## Medición
 
 - [x] Netlify Analytics se conserva sin cambios en su panel.
-- [x] Eventos `whatsapp_click` preparados para todos los CTA mediante clasificación centralizada.
-- [x] El evento incluye servicio, ubicación, ruta, dominio, categoría aproximada del dispositivo y contexto UTM filtrado; excluye teléfono, mensaje y contenido privado. Las URLs de página y referente enviadas a Google no llevan query ni fragmento.
-- [x] UTMs permitidas se conservan en navegación interna durante la sesión.
-- [ ] Incorporar el ID GA4 real (`G-...`) en `assets/js/site-config.js`; no inventar uno.
-- [ ] Aceptar el banner de analítica y verificar `whatsapp_click` en Tiempo real y DebugView de GA4.
-- [ ] Crear dimensiones personalizadas de evento para los parámetros y registrar `whatsapp_click` como evento clave solo después de verificarlo. Para campañas, usar fuentes/medios estándar y prefijo `cs-`, `ciber-sofia-`, `campaign-` o `svc-` en el nombre.
-- [ ] Importar a Google Ads únicamente cuando corresponda y después de validar el evento real.
-- [ ] No se implementa `generate_lead`: la auditoría no encontró formularios en el sitio. Antes de añadir uno, revisar el plan de Netlify, el tratamiento y retención de datos y la política.
+- [x] GTM `GTM-MH6QWQSW` se inyecta una sola vez en cada página HTML de `dist/`: script en `<head>` y bloque `noscript` tras abrir `<body>`.
+- [x] Consent Mode comienza denegado si no hay aceptación; solo se concede `analytics_storage` al aceptar. Consentimiento de publicidad permanece denegado.
+- [x] El código produce `whatsapp_click` y `external_link_click` en `dataLayer` con `service_name`, `button_location`, `page_path` y `link_url` sanitizado al origen. El WhatsApp conserva navegación inmediata y el payload no expone el número ni el texto de mensaje.
+- [x] Se comprobó que no hay código `gtag.js` independiente ni ID de contenedor duplicado.
+- [x] No se emite `generate_lead`: no hay formularios en el sitio. Emitirlo requiere conectarlo a la confirmación real de éxito de un formulario, nunca al clic del botón.
+- [ ] En GTM, crear Google tag con `G-C65T1Z2ZQQ`, activador `Initialization - All Pages` y consentimiento integrado de `analytics_storage`.
+- [ ] En GTM, crear variables de capa de datos para `service_name`, `button_location`, `page_path` y `link_url`.
+- [ ] Crear activador de evento personalizado `whatsapp_click` y etiqueta GA4 Event que envíe el evento con esos cuatro parámetros; publicar la versión del contenedor.
+- [ ] Configurar también `external_link_click` con etiqueta GA4 Event si se requiere su informe separado.
+- [ ] Apagar el clic saliente automático de Enhanced Measurement de GA4 si no puede excluirse WhatsApp: el URL original lleva el número y el texto prellenado. La capa de datos propia solo transmite el origen del enlace.
+- [ ] Abrir Preview de GTM / Tag Assistant en cada ruta; aceptar analítica y pulsar CTA WhatsApp y un enlace de portafolio. Revisar nombre y cuatro campos en la vista de datos.
+- [ ] Confirmar `whatsapp_click` y `external_link_click` en GA4 DebugView y Tiempo real. Rechazar analítica y confirmar que no se envían eventos GA4.
+- [ ] Registrar `whatsapp_click` como evento clave y enlazar/importar Google Ads solo después de verificar datos en la propiedad real.
 
 ## Datos del negocio y operación
 
@@ -44,6 +49,7 @@
 
 - [x] Build de salida estática ejecutado localmente.
 - [x] Sintaxis JavaScript revisada con `node --check`.
+- [ ] La verificación en Tag Assistant, GA4 DebugView y Tiempo real requiere acceso al contenedor y la propiedad Google; no se marca como completada hasta probar el sitio publicado con esas herramientas.
 - [ ] Revisar el Preview del PR en móvil y escritorio una vez que Netlify lo publique.
 - [ ] Verificar imágenes, enlaces, parámetros UTM, acceso por teclado y comportamiento del consentimiento en el Preview.
 - [ ] Medir LCP, INP y CLS en producción; no se afirman puntuaciones sin una medición real.

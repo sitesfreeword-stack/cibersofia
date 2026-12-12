@@ -39,6 +39,10 @@ const getConfigString = (key) => configSource.match(new RegExp(`\\b${key}:\\s*"(
 const rawSiteUrl = getConfigString('siteUrl');
 const verification = getConfigString('googleSiteVerification');
 const googleProfile = getConfigString('googleBusinessProfileUrl');
+const gtmId = getConfigString('googleTagManagerId');
+if (!/^GTM-[A-Z0-9]+$/.test(gtmId)) throw new Error('Configura un ID de contenedor GTM válido en assets/js/site-config.js.');
+const gtmHead = `<script>window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};var ciberAnalyticsConsent='denied';try{if(localStorage.getItem('ciber-sofia.analytics-consent')==='accepted')ciberAnalyticsConsent='granted'}catch(e){}window.gtag('consent','default',{analytics_storage:ciberAnalyticsConsent,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!=='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f)})(window,document,'script','dataLayer','${gtmId}');</script>`;
+const gtmBody = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>`;
 let baseUrl = null;
 if (rawSiteUrl) {
   const parsed = new URL(rawSiteUrl);
@@ -57,6 +61,9 @@ if (baseUrl) {
   for (const page of pages) {
     const file=path.join(output,page.file);
     let html=await readFile(file,'utf8');
+    if (html.includes('googletagmanager.com/gtm.js') || html.includes('googletagmanager.com/ns.html')) throw new Error(`Ya hay una etiqueta GTM en ${page.file}; evita instalar duplicados.`);
+    html=html.replace(/<head([^>]*)>/i,`<head$1>\n  ${gtmHead}`);
+    html=html.replace(/<body([^>]*)>/i,`<body$1>${gtmBody}`);
     const canonical=new URL(page.route,baseUrl).href;
     const image=new URL('assets/images/hero-soluciones-digitales.jpg',baseUrl).href;
     const tags=[
