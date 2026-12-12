@@ -15,7 +15,7 @@ El sitio compilado queda en `dist/`. `netlify.toml` configura `npm run build` y 
 
 Edita `assets/js/site-config.js` para actualizar los datos oficiales. La URL pública confirmada es `https://cibersofia.netlify.app/`; el generador produce canonical, sitemap, metadatos de compartir y `Organization` JSON-LD con el nombre, teléfono y ubicación municipal confirmados. No se incluye `LocalBusiness` porque no se dispone de una dirección postal completa.
 
-El build añade el contenedor GTM `GTM-MH6QWQSW` a todas las páginas compiladas: script dentro de `<head>` y `noscript` inmediatamente después de `<body>`. El ID oficial GA4 `G-C65T1Z2ZQQ` debe configurarse como una Google tag dentro del contenedor GTM, con activador `Initialization - All Pages`. No se instala `gtag.js` directamente ni se duplica la propiedad en código.
+El build añade el snippet actualizado del contenedor GTM `GTM-MH6QWQSW` a todas las páginas compiladas: script dentro de `<head>` y `noscript` inmediatamente después de `<body>`. El ID oficial GA4 `G-C65T1Z2ZQQ` debe configurarse como una Google tag dentro del contenedor GTM, con activador `Initialization - All Pages`. No instales el fragmento otra vez manualmente ni cargues `gtag.js` de forma directa.
 
 ## Medición de WhatsApp
 

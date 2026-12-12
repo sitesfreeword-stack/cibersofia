@@ -4,11 +4,13 @@
 
 - ID del contenedor: `GTM-MH6QWQSW`.
 - ID de medición GA4: `G-C65T1Z2ZQQ`.
-- `scripts/build.mjs` agrega el snippet web oficial del contenedor al HTML de salida. El `<script>` queda dentro de `<head>` y el `<noscript>` inmediatamente después de la apertura de `<body>`. El build falla si encuentra otro snippet GTM en la página, para evitar duplicados.
+- `scripts/build.mjs` agrega el snippet web actualizado de Google para el contenedor GTM al HTML de salida. El estado inicial de consentimiento se encola primero; luego se carga `https://www.googletagmanager.com/gtm.js?id=GTM-MH6QWQSW` y se ejecuta `gtag('js', new Date())`. El bloque `noscript` queda inmediatamente después de la apertura de `<body>`. El build falla si encuentra otra carga GTM en la página, para evitar duplicados.
 - No se instala `gtag.js` directamente. La medición GA4 debe configurarse dentro de GTM con el ID indicado.
 - Netlify Web Analytics no se modifica.
 - Consent Mode inicia `analytics_storage` denegado salvo que el visitante ya haya aceptado. Los consentimientos de almacenamiento y personalización de anuncios permanecen denegados. El banner actualiza la decisión al aceptar o rechazar.
 - Los eventos se guardan en la capa de datos, no bloquean el enlace y solo se generan si se aceptó analítica.
+
+El fragmento que muestra Google con `gtm.js?id=GTM-MH6QWQSW` y `gtag('js', new Date())` sí corresponde a la forma actualizada de inicializar la etiqueta de Google. Ya quedó incorporado en la rama y reemplaza el cargador GTM de versión anterior. **No pegues ese bloque adicionalmente** en cada página ni en Netlify: duplicaría la carga del contenedor. El ID `G-C65T1Z2ZQQ` sigue configurándose dentro de GTM como destino Google tag, no en la URL del script.
 
 ## Configuración manual en Google Tag Manager
 
