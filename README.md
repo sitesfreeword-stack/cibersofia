@@ -1,37 +1,45 @@
-# Ciber Sofia Technology — sitio web
+# Ciber Sofia Technology
 
-Sitio estático adaptable con metadatos SEO por página, Bootstrap 6 Alpha 2 y Bootstrap Icons locales. Incluye referencia a opiniones públicas de Google y una integración opcional de GA4 con consentimiento previo.
+Sitio institucional estático en HTML, CSS y JavaScript. La identidad gráfica usa el logo y las piezas del catálogo del negocio; Bootstrap y Bootstrap Icons se sirven localmente.
 
-## Instalar y compilar
+## Desarrollo y publicación
 
 ```sh
 npm install
 npm run build
 ```
 
-El sitio listo para publicar queda en `dist/`. El proceso no copia `node_modules/`, las piezas promocionales antiguas del catálogo ni los archivos originales de alta resolución.
+El sitio compilado queda en `dist/`. `netlify.toml` configura `npm run build` y `dist` como publicación principal. `vercel.json` conserva `dist` como salida del respaldo de Vercel. Netlify Web Analytics se administra desde el panel del sitio y no se reemplaza por un script de terceros.
 
-## Configuración SEO y analítica
+## Datos públicos
 
-Edita `assets/js/site-config.js` antes de compilar:
+Edita `assets/js/site-config.js` para actualizar los datos oficiales. La URL pública confirmada es `https://cibersofia.netlify.app/`; el generador produce canonical, sitemap, metadatos de compartir y `Organization` JSON-LD con el nombre, teléfono y ubicación municipal confirmados. No se incluye `LocalBusiness` porque no se dispone de una dirección postal completa.
 
-- `siteUrl`: URL HTTPS pública final. Si queda vacía, la compilación no inventa canonicals ni sitemap. Al configurarla se generan canonicals, URL de Open Graph, `sitemap.xml`, la referencia a ese sitemap en `robots.txt` y `Organization` JSON-LD.
-- `googleSiteVerification`: token de Search Console si verificas el sitio con meta tag. También puedes verificar el dominio mediante DNS.
-- `googleAnalyticsId`: identificador GA4 `G-...`. La etiqueta no se carga hasta que cada visitante acepte la analítica opcional.
-- `googleBusinessProfileUrl`: enlace al perfil de Google que se usa en la referencia a opiniones.
+El ID GA4 sigue vacío intencionalmente. Añade el ID real `G-...` en `googleAnalyticsId` cuando el administrador lo proporcione. GA4 solo se inicia después del consentimiento explícito.
 
-Después de publicar un dominio verificado, envía `https://TU-DOMINIO/sitemap.xml` en Search Console e inspecciona Inicio y Servicios. El envío de un sitemap facilita el descubrimiento, pero no garantiza indexación ni posiciones.
+## Medición de WhatsApp
 
-La puntuación y el recuento visibles de Google reflejan la captura recibida el 10 de diciembre de 2026. Se muestra un comentario completo de esa captura y un enlace al perfil. No se añade marcado de estrellas autorreferido.
+Con GA4 configurado y consentimiento aceptado, los enlaces de WhatsApp generan `whatsapp_click` con `service_name`, `button_location`, `page_path`, `link_domain`, `device_category` y `campaign_context`. El contexto reportado solo admite fuentes y medios conocidos y nombres de campaña con prefijos `cs-`, `ciber-sofia-`, `campaign-` o `svc-`; no se envían `utm_term` ni `utm_content`. La ruta y el referente enviados a GA4 no incluyen parámetros ni fragmentos de URL. No se envían el teléfono del negocio, el mensaje prellenado, el contenido escrito por el visitante ni datos personales. Las UTMs permitidas se conservan durante la navegación interna en la pestaña.
+
+Valores de servicio: `web_design`, `medical_management`, `cv_creation`, `document_transcription`, `document_management`, `rights_petitions`, `graphic_design`, `video_editing`, `excel_management`, `computer_support`, `printing` y `general_contact`.
+
+El sitio no tenía un formulario de contacto al auditarlo, por lo que no se emite `generate_lead`. Antes de añadir uno se debe verificar el plan y la configuración de Netlify Forms, definir conservación y atención de solicitudes y actualizar la política de privacidad. No se cuentan clics de envío como leads.
+
+En GA4, prueba `whatsapp_click` en Tiempo real y DebugView después de dar consentimiento; registra el evento como evento clave si corresponde y crea dimensiones personalizadas de alcance de evento para consultar los parámetros en informes. La importación a Google Ads queda pendiente hasta validar el evento en la propiedad real.
+
+## SEO y contenido
+
+- Metadatos, títulos y descripciones específicos por página.
+- Canonicals absolutos, Open Graph, `robots.txt` y `sitemap.xml` generados para la URL configurada.
+- Perfil de Google enlazado y referencia a opiniones visible; no se añade marcado de estrellas autorreferido.
+- El dato de 4,5/22 opiniones representa la captura compartida el 10 de diciembre de 2026 y debe actualizarse cuando cambie.
+- El portafolio enlaza siete sitios publicados compartidos por el negocio.
+
+El posicionamiento y el tiempo de indexación dependen de Google y no se garantizan. Verifica la propiedad del sitio y envía el sitemap desde Search Console.
 
 ## Estructura
 
-- `index.html`, `servicios/`, `nosotros/`, `contacto/`, `politica-de-privacidad/`: páginas.
-- `assets/css/`: diseño y estilos propios.
-- `assets/vendor/`: Bootstrap y Bootstrap Icons locales.
-- `assets/images/logo-ciber-sofia.jpg`: logo oficial optimizado.
-- `assets/js/site-config.js`: datos públicos del negocio, verificación y analítica.
-
-WhatsApp del negocio: `321 588 6925`. Dirección, horarios, teléfono para llamadas y redes aún deben confirmarse. Los certificados los expide la entidad competente; los documentos legales requieren revisión del cliente o su abogado.
-
-El sitio no incluye formularios, pagos, cuentas ni carga de archivos. Completa la política de privacidad antes de publicar.
+- `index.html`, `servicios/`, `nosotros/`, `contacto/`, `politica-de-privacidad/`: páginas públicas.
+- `assets/css/`, `assets/js/`, `assets/images/`, `assets/vendor/`: estilos, comportamiento y recursos locales.
+- `scripts/build.mjs`: compilación y creación de metadatos SEO derivados del dominio.
+- `docs/antes-de-publicar.md`: configuración pendiente y lista de verificación.

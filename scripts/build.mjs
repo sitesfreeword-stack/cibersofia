@@ -2,7 +2,7 @@ import { copyFile, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promi
 import path from 'node:path';
 const root = process.cwd();
 const output = path.join(root, 'dist');
-const ignoredRoot = new Set(['.git', '.gitignore', 'node_modules', 'dist', 'scripts', 'package.json', 'package-lock.json']);
+const ignoredRoot = new Set(['.git', '.gitignore', 'node_modules', 'dist', 'scripts', 'docs', 'README.md', 'vercel.json', 'netlify.toml', 'package.json', 'package-lock.json']);
 const pages = [
   { file: 'index.html', route: '' },
   { file: 'servicios/index.html', route: 'servicios/' },
@@ -30,6 +30,10 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
   if (entry.isDirectory()) await copyTree(source, target);
   else await copyFile(source, target);
 }
+await copyFile(
+  path.join(root, 'assets', 'images', 'catalogo', 'soluciones-digitales-negocio.jpg'),
+  path.join(output, 'assets', 'images', 'hero-soluciones-digitales.jpg')
+);
 const configSource = await readFile(path.join(root, 'assets/js/site-config.js'), 'utf8');
 const getConfigString = (key) => configSource.match(new RegExp(`\\b${key}:\\s*"([^"]*)"`))?.[1]?.trim() || '';
 const rawSiteUrl = getConfigString('siteUrl');
@@ -54,7 +58,7 @@ if (baseUrl) {
     const file=path.join(output,page.file);
     let html=await readFile(file,'utf8');
     const canonical=new URL(page.route,baseUrl).href;
-    const image=new URL('assets/images/logo-ciber-sofia.jpg',baseUrl).href;
+    const image=new URL('assets/images/hero-soluciones-digitales.jpg',baseUrl).href;
     const tags=[
       `<link rel="canonical" href="${canonical}">`,
       `<meta property="og:url" content="${canonical}">`,
@@ -67,7 +71,9 @@ if (baseUrl) {
       const organization={
         '@context':'https://schema.org','@type':'Organization',
         '@id':`${canonical}#organization`,name:'Ciber Sofia Technology',url:canonical,
-        logo:image,telephone:'+573215886925',sameAs:googleProfile?[googleProfile]:[]
+        logo:new URL('assets/images/logo-ciber-sofia.jpg',baseUrl).href,telephone:'+573215886925',
+        address:{'@type':'PostalAddress',addressLocality:'Chiriguaná',addressRegion:'Cesar',addressCountry:'CO'},
+        sameAs:googleProfile?[googleProfile]:[]
       };
       const jsonld=`<script type="application/ld+json">${JSON.stringify(organization)}</script>`;
       html=html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,jsonld);

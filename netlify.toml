@@ -1,0 +1,6 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Netlify Web Analytics se administra en el panel del sitio y no requiere
+# insertar un script de terceros en las páginas.
