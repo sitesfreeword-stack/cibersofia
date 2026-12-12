@@ -6,6 +6,7 @@
   const pages = [
     ["Inicio", `${base}index.html`, "home"],
     ["Servicios", `${base}servicios/index.html`, /\/servicios\//],
+    ["Proyectos", `${base}index.html#proyectos`, null],
     ["Cómo funciona", `${base}index.html#como-funciona`, null],
     ["Nosotros", `${base}nosotros/index.html`, /\/nosotros\//],
     ["Preguntas", `${base}index.html#preguntas`, null],
@@ -27,13 +28,24 @@
     footer.innerHTML = `<footer class="site-footer"><div class="section-wrap">
       <div class="footer-main">
         <div class="footer-brand"><a class="brand" href="${base}index.html" aria-label="Ciber Sofia Technology, inicio"><img class="brand-logo" src="${base}assets/images/logo-ciber-sofia.jpg" alt="" onerror="this.hidden=true"><span class="brand-mark" aria-hidden="true">CS</span><span class="brand-text">Ciber Sofia<small>Technology</small></span></a><p class="footer-intro">Documentos, impresión y tecnología. Escríbenos; revisamos contigo lo que necesitas y te damos el precio antes de empezar.</p></div>
-        <div class="footer-column"><h2>Explora</h2><ul class="footer-links"><li><a href="${base}servicios/index.html">Servicios</a></li><li><a href="${base}nosotros/index.html">Nosotros</a></li><li><a href="${base}index.html#preguntas">Preguntas frecuentes</a></li><li><a href="${base}contacto/index.html">Contacto</a></li></ul></div>
+        <div class="footer-column"><h2>Explora</h2><ul class="footer-links"><li><a href="${base}servicios/index.html">Servicios</a></li><li><a href="${base}index.html#proyectos">Proyectos</a></li><li><a href="${base}nosotros/index.html">Nosotros</a></li><li><a href="${base}index.html#preguntas">Preguntas frecuentes</a></li><li><a href="${base}contacto/index.html">Contacto</a></li></ul></div>
         <div class="footer-column"><h2>Contacto y privacidad</h2><ul class="footer-links"><li><a data-whatsapp data-message="Hola, Ciber Sofia. Quiero consultar un servicio." href="${base}contacto/index.html"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a></li><li><a href="${base}politica-de-privacidad/index.html">Privacidad y datos</a></li><li><span class="footer-contact" data-location>Chiriguaná, Cesar</span></li><li><span class="footer-contact footer-hours" data-hours>Lunes a viernes: 7:00 a. m.–6:00 p. m.
 Sábado: 8:00 a. m.–12:00 p. m.
 Domingo: 9:00 a. m.–12:00 p. m.</span></li><li><a data-social="instagram" hidden>Instagram</a></li><li><a data-social="facebook" hidden>Facebook</a></li></ul></div>
       </div><div class="footer-bottom"><p>© <span data-year></span> Ciber Sofia Technology</p><p>Alcance y entrega se confirman antes de iniciar cada trabajo.</p></div>
     </div></footer>`;
   }
+
+  const floatingWhatsApp = document.createElement("a");
+  floatingWhatsApp.className = "whatsapp-float";
+  floatingWhatsApp.dataset.whatsapp = "";
+  floatingWhatsApp.dataset.service = "general_contact";
+  floatingWhatsApp.dataset.buttonLocation = "floating_button";
+  floatingWhatsApp.dataset.message = "Hola, Ciber Sofia. Quiero solicitar una cotización.";
+  floatingWhatsApp.href = `${base}contacto/index.html`;
+  floatingWhatsApp.setAttribute("aria-label", "Solicitar cotización por WhatsApp");
+  floatingWhatsApp.innerHTML = '<i class="bi bi-whatsapp" aria-hidden="true"></i><span>Solicitar cotización</span>';
+  body.appendChild(floatingWhatsApp);
 
   document.querySelectorAll("[data-year]").forEach((element) => { element.textContent = new Date().getFullYear(); });
 
@@ -88,7 +100,9 @@ Domingo: 9:00 a. m.–12:00 p. m.</span></li><li><a data-social="instagram" hidd
         if (target) {
           event.preventDefault();
           target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-          history.replaceState(null, "", url.hash);
+          const currentUrl = new URL(window.location.href);
+          currentUrl.hash = url.hash;
+          history.replaceState(null, "", currentUrl);
         }
       }
     });

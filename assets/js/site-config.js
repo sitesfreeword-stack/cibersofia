@@ -13,8 +13,9 @@ window.CIBER_SOFIA_CONFIG = Object.freeze({
     facebook: "",
     tiktok: ""
   },
-  siteUrl: "", // URL pública HTTPS del dominio; genera canonical, sitemap.xml y metadatos absolutos.
+  siteUrl: "https://cibersofia.netlify.app/", // URL pública actual confirmada por el negocio.
   googleSiteVerification: "", // Token HTML de Search Console, si eliges verificación por meta tag.
-  googleAnalyticsId: "", // ID GA4 tipo G-XXXXXXXXXX; solo se carga después del consentimiento.
+  googleTagManagerId: "GTM-MH6QWQSW",
+  googleAnalyticsId: "G-C65T1Z2ZQQ", // Configurar como Google tag dentro del contenedor GTM; no instalar gtag.js directamente.
   googleBusinessProfileUrl: "https://share.google/BluvWv2heEmc6fHuK"
 });
