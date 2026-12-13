@@ -77,8 +77,9 @@
   });
 
   const analyticsAllowed = () => {
-    try { return localStorage.getItem("ciber-sofia.analytics-consent") === "accepted"; }
-    catch { return false; }
+    if (typeof window.CIBER_SOFIA_ANALYTICS_ENABLED === "boolean") return window.CIBER_SOFIA_ANALYTICS_ENABLED;
+    try { return localStorage.getItem("ciber-sofia.analytics-consent") !== "rejected"; }
+    catch { return true; }
   };
   const pushEvent = (name, link, serviceName) => {
     if (!analyticsAllowed()) return;

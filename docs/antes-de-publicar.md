@@ -23,7 +23,7 @@
 
 - [x] Netlify Analytics se conserva sin cambios en su panel.
 - [x] GTM `GTM-MH6QWQSW` se inyecta una sola vez en cada página HTML de `dist/`: script en `<head>` y bloque `noscript` tras abrir `<body>`.
-- [x] Consent Mode comienza denegado si no hay aceptación; solo se concede `analytics_storage` al aceptar. Consentimiento de publicidad permanece denegado.
+- [x] Consent Mode concede `analytics_storage` desde la primera carga salvo que exista desactivación guardada; los consentimientos publicitarios permanecen denegados. El visitante puede desactivar/reactivar analítica en la página de privacidad.
 - [x] El código produce `whatsapp_click` y `external_link_click` en `dataLayer` con `service_name`, `button_location`, `page_path` y `link_url` sanitizado al origen. El WhatsApp conserva navegación inmediata y el payload no expone el número ni el texto de mensaje.
 - [x] Se comprobó que no hay código `gtag.js` independiente ni ID de contenedor duplicado.
 - [x] No se emite `generate_lead`: no hay formularios en el sitio. Emitirlo requiere conectarlo a la confirmación real de éxito de un formulario, nunca al clic del botón.
@@ -32,8 +32,8 @@
 - [ ] Crear activador de evento personalizado `whatsapp_click` y etiqueta GA4 Event que envíe el evento con esos cuatro parámetros; publicar la versión del contenedor.
 - [ ] Configurar también `external_link_click` con etiqueta GA4 Event si se requiere su informe separado.
 - [ ] Apagar el clic saliente automático de Enhanced Measurement de GA4 si no puede excluirse WhatsApp: el URL original lleva el número y el texto prellenado. La capa de datos propia solo transmite el origen del enlace.
-- [ ] Abrir Preview de GTM / Tag Assistant en cada ruta; aceptar analítica y pulsar CTA WhatsApp y un enlace de portafolio. Revisar nombre y cuatro campos en la vista de datos.
-- [ ] Confirmar `whatsapp_click` y `external_link_click` en GA4 DebugView y Tiempo real. Rechazar analítica y confirmar que no se envían eventos GA4.
+- [ ] Abrir Preview de GTM / Tag Assistant en cada ruta; comprobar que `analytics_storage` inicia en `granted`, luego pulsar CTA WhatsApp y un enlace de portafolio. Revisar nombre y cuatro campos en la vista de datos.
+- [ ] Confirmar `whatsapp_click` y `external_link_click` en GA4 DebugView y Tiempo real. Desactivar analítica desde Privacidad y confirmar que no se envían eventos GA4; reactivarla y volver a comprobar.
 - [ ] Registrar `whatsapp_click` como evento clave y enlazar/importar Google Ads solo después de verificar datos en la propiedad real.
 
 ## Datos del negocio y operación

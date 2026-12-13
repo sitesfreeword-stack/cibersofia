@@ -41,7 +41,7 @@ const verification = getConfigString('googleSiteVerification');
 const googleProfile = getConfigString('googleBusinessProfileUrl');
 const gtmId = getConfigString('googleTagManagerId');
 if (!/^GTM-[A-Z0-9]+$/.test(gtmId)) throw new Error('Configura un ID de contenedor GTM válido en assets/js/site-config.js.');
-const gtmHead = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var ciberAnalyticsConsent='denied';try{if(localStorage.getItem('ciber-sofia.analytics-consent')==='accepted')ciberAnalyticsConsent='granted'}catch(e){}gtag('consent','default',{analytics_storage:ciberAnalyticsConsent,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});</script>\n  <script async src="https://www.googletagmanager.com/gtm.js?id=${gtmId}"></script>\n  <script>gtag('js',new Date());</script>`;
+const gtmHead = `<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}var ciberAnalyticsConsent='granted';try{if(localStorage.getItem('ciber-sofia.analytics-consent')==='rejected')ciberAnalyticsConsent='denied'}catch(e){}gtag('consent','default',{analytics_storage:ciberAnalyticsConsent,ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});</script>\n  <script async src="https://www.googletagmanager.com/gtm.js?id=${gtmId}"></script>\n  <script>gtag('js',new Date());</script>`;
 const gtmBody = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId}" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>`;
 let baseUrl = null;
 if (rawSiteUrl) {

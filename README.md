@@ -19,9 +19,9 @@ El build añade el snippet actualizado del contenedor GTM `GTM-MH6QWQSW` a todas
 
 ## Medición de WhatsApp
 
-Con consentimiento de analítica aceptado, los clics de WhatsApp generan un evento nativo de `dataLayer` llamado `whatsapp_click` con `service_name`, `button_location`, `page_path` y `link_url`. Para evitar filtrar el número de destino y el mensaje prellenado, `link_url` contiene solamente el origen, por ejemplo `https://wa.me/`. Los demás enlaces HTTP(S) salientes generan `external_link_click` con los mismos cuatro campos y `link_url` limitado al origen. Los eventos no bloquean ni esperan a que GTM responda; los enlaces conservan su navegación normal.
+Con analítica habilitada, los clics de WhatsApp generan un evento nativo de `dataLayer` llamado `whatsapp_click` con `service_name`, `button_location`, `page_path` y `link_url`. Para evitar filtrar el número de destino y el mensaje prellenado, `link_url` contiene solamente el origen, por ejemplo `https://wa.me/`. Los demás enlaces HTTP(S) salientes generan `external_link_click` con los mismos cuatro campos y `link_url` limitado al origen. Los eventos no bloquean ni esperan a que GTM responda; los enlaces conservan su navegación normal.
 
-La carga GTM inicial usa Consent Mode con `analytics_storage` en `denied` salvo que exista aceptación guardada; `ad_storage`, `ad_user_data` y `ad_personalization` permanecen denegados. El banner envía la actualización de consentimiento al aceptar o rechazar. Netlify Analytics permanece independiente.
+La carga GTM inicial usa Consent Mode con `analytics_storage` en `granted` salvo que exista una desactivación guardada; `ad_storage`, `ad_user_data` y `ad_personalization` permanecen denegados. El visitante puede desactivar o reactivar analítica desde el enlace de preferencias en el pie de página. Netlify Analytics permanece independiente.
 
 Valores de servicio incluyen `web_development`, `medical_management`, `certificate_guidance`, `cv_creation`, `document_formatting`, `document_transcription`, `legal_document_formatting`, `document_scanning`, `graphic_design`, `video_editing`, `excel_management`, `computer_support`, `printing`, `website_portfolio` y `general_contact`.
 
